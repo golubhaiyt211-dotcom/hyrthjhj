@@ -1,0 +1,6 @@
+{
+  "name": "ReelPulse",
+  "description": "Reels social platform with creator monetization, Creator Fund, subscriptions, real-time interactive notifications, advanced analytics, and dark mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

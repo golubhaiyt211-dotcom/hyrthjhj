@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">ReelPulse</string>
+    <string name="nav_reels">Reels</string>
+    <string name="nav_dashboard">Studio</string>
+    <string name="nav_upload">Upload</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_in_google_instant">Instant Login with Google (No OTP)</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_sign_up">Sign Up</string>
+    <string name="auth_send_otp">Send OTP</string>
+    <string name="auth_verify_otp">Verify &amp; Continue</string>
+    <string name="auth_resend_otp">Resend OTP</string>
+    <string name="auth_change_number">Change Number</string>
+    <string name="auth_headline">Create. Pulse.\nMonetize.</string>
+    <string name="auth_subtitle">Use 1-tap Google login with zero OTP, or sign in with your phone number for verified creator access.</string>
+    <string name="upload_reel_title">Publish Reel</string>
+    <string name="creator_studio_title">Creator Studio</string>
+    <string name="notifications_title">Real-Time Alerts</string>
+    <string name="profile_title">Creator Profile</string>
+</resources>

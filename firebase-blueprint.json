@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private creator account settings, PII, monetization earnings, and Creator Fund state owned strictly by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "email": { "type": "string", "description": "Owner email address (private PII)." },
+        "phoneNumber": { "type": "string", "description": "Owner verified E.164 phone number (private PII)." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "handle": { "type": "string", "description": "Unique creator handle." },
+        "bio": { "type": "string", "description": "Creator biography." },
+        "avatarKey": { "type": "string", "description": "Bundled avatar key or custom_local indicator." },
+        "avatarUri": { "type": "string", "description": "Optional Photo Picker URI string." },
+        "creatorFundEnrolled": { "type": "boolean", "description": "Whether the user joined the Creator Fund." },
+        "monetizationEnabled": { "type": "boolean", "description": "Whether ad monetization is enabled." },
+        "notificationsEnabled": { "type": "boolean", "description": "Whether real-time notifications are enabled." },
+        "subscriptionPriceUsd": { "type": "number", "description": "Monthly subscription price in USD." },
+        "subscriptionTierName": { "type": "string", "description": "Name of creator subscription tier." },
+        "totalEarningsUsd": { "type": "number", "description": "Lifetime creator earnings in USD." },
+        "pendingEarningsUsd": { "type": "number", "description": "Available pending balance for payout." },
+        "creatorFundBonusUsd": { "type": "number", "description": "Earnings attributed to Creator Fund." },
+        "subscriptionRevenueUsd": { "type": "number", "description": "Earnings attributed to subscriptions." },
+        "adRevenueUsd": { "type": "number", "description": "Earnings attributed to reel ad revenue." },
+        "payoutMethod": { "type": "string", "description": "Preferred payout destination label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "handle", "createdAt", "updatedAt"]
+    },
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Public creator profile without PII for followers, following, and subscription discovery.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "description": "Firebase Auth UID of creator." },
+        "publicProfile": { "type": "boolean", "description": "Query alignment flag for discoverable creator profiles." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "handle": { "type": "string", "description": "Public @handle." },
+        "bio": { "type": "string", "description": "Public bio." },
+        "avatarKey": { "type": "string", "description": "Visual key for avatar rendering." },
+        "verified": { "type": "boolean", "description": "Creator verification badge status." },
+        "followersCount": { "type": "integer", "description": "Total follower count." },
+        "followingCount": { "type": "integer", "description": "Total following count." },
+        "subscriberCount": { "type": "integer", "description": "Total active paid subscribers." },
+        "reelsCount": { "type": "integer", "description": "Total uploaded reels." },
+        "totalViews": { "type": "integer", "description": "Total views across reels." },
+        "subscriptionTierName": { "type": "string", "description": "Subscription tier label." },
+        "subscriptionPriceUsd": { "type": "number", "description": "Monthly subscription price in USD." },
+        "subscriptionPerks": { "type": "string", "description": "Short summary of subscriber perks." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["creatorId", "publicProfile", "displayName", "handle", "createdAt", "updatedAt"]
+    },
+    "Reel": {
+      "title": "Reel",
+      "description": "Short vertical reel post with monetization, subscriber gating, engagement metrics, and interactive poll overlay.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Creator UID." },
+        "visibility": { "type": "string", "enum": ["public", "private"], "description": "Visibility scope." },
+        "authorName": { "type": "string", "description": "Creator display name." },
+        "authorHandle": { "type": "string", "description": "Creator handle." },
+        "authorAvatarKey": { "type": "string", "description": "Creator avatar key." },
+        "caption": { "type": "string", "description": "Reel caption text." },
+        "audioTrack": { "type": "string", "description": "Audio track label." },
+        "coverKey": { "type": "string", "description": "Cover artwork key." },
+        "mediaUri": { "type": "string", "description": "Optional local Photo Picker URI." },
+        "monetized": { "type": "boolean", "description": "Whether ad monetization is turned on." },
+        "subscriberOnly": { "type": "boolean", "description": "Whether reel requires active subscription." },
+        "hashtags": { "type": "array", "description": "Up to 10 hashtag strings." },
+        "likesCount": { "type": "integer", "description": "Total likes." },
+        "commentsCount": { "type": "integer", "description": "Total comments." },
+        "sharesCount": { "type": "integer", "description": "Total shares." },
+        "viewsCount": { "type": "integer", "description": "Total views." },
+        "pulseScore": { "type": "integer", "description": "Live reaction pulse score." },
+        "watchTimeSec": { "type": "integer", "description": "Average watch time in seconds." },
+        "completionRate": { "type": "number", "description": "Percentage completion rate 0..100." },
+        "estimatedRevenueUsd": { "type": "number", "description": "Estimated revenue in USD." },
+        "pollQuestion": { "type": "string", "description": "Optional interactive poll question." },
+        "pollOptionA": { "type": "string", "description": "Optional poll option A." },
+        "pollOptionB": { "type": "string", "description": "Optional poll option B." },
+        "pollOptionAVotes": { "type": "integer", "description": "Votes for option A." },
+        "pollOptionBVotes": { "type": "integer", "description": "Votes for option B." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["authorId", "visibility", "authorName", "authorHandle", "caption", "coverKey", "createdAt", "updatedAt"]
+    },
+    "ReelComment": {
+      "title": "ReelComment",
+      "description": "Real-time comment on a reel with denormalized visibility metadata.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "description": "Comment author UID." },
+        "authorName": { "type": "string", "description": "Comment author name." },
+        "authorHandle": { "type": "string", "description": "Comment author handle." },
+        "reelAuthorId": { "type": "string", "description": "Denormalized reel author UID." },
+        "visibility": { "type": "string", "enum": ["public", "private"], "description": "Denormalized visibility." },
+        "text": { "type": "string", "description": "Comment text." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["authorId", "authorName", "reelAuthorId", "visibility", "text", "createdAt", "updatedAt"]
+    },
+    "UserInteractionRef": {
+      "title": "UserInteractionRef",
+      "description": "Tracks user-scoped liked reels, saved reels, or followed creators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "targetId": { "type": "string", "description": "Target reel or creator ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." }
+      },
+      "required": ["userId", "targetId", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Active creator subscription owned by the subscriber.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Subscriber UID." },
+        "creatorId": { "type": "string", "description": "Creator UID." },
+        "creatorName": { "type": "string", "description": "Creator display name." },
+        "tierName": { "type": "string", "description": "Tier label." },
+        "monthlyPriceUsd": { "type": "number", "description": "Monthly price in USD." },
+        "active": { "type": "boolean", "description": "Whether subscription is active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "creatorId", "creatorName", "tierName", "monthlyPriceUsd", "active", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "User-scoped real-time interactive notification item supporting quick reply and read state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Recipient UID." },
+        "actorName": { "type": "string", "description": "Triggering actor name." },
+        "actorHandle": { "type": "string", "description": "Triggering actor handle." },
+        "type": { "type": "string", "enum": ["LIKE", "COMMENT", "FOLLOW", "SUBSCRIPTION", "CREATOR_FUND", "REPLY", "MILESTONE"], "description": "Notification type." },
+        "title": { "type": "string", "description": "Notification title." },
+        "body": { "type": "string", "description": "Notification message body." },
+        "reelId": { "type": "string", "description": "Optional related reel ID." },
+        "read": { "type": "boolean", "description": "Whether notification has been read." },
+        "replied": { "type": "boolean", "description": "Whether user sent a real-time quick reply." },
+        "replyText": { "type": "string", "description": "Optional inline quick reply text." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "actorName", "type", "title", "body", "read", "replied", "createdAt", "updatedAt"]
+    },
+    "PayoutRecord": {
+      "title": "PayoutRecord",
+      "description": "Creator Fund and monetization payout request record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "amountUsd": { "type": "number", "description": "Payout amount in USD." },
+        "source": { "type": "string", "enum": ["CREATOR_FUND", "SUBSCRIPTIONS", "AD_REVENUE"], "description": "Revenue source." },
+        "status": { "type": "string", "enum": ["PENDING", "PROCESSED"], "description": "Payout status." },
+        "method": { "type": "string", "description": "Payout method label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "amountUsd", "source", "status", "method", "createdAt", "updatedAt"]
+    },
+    "AnalyticsPoint": {
+      "title": "AnalyticsPoint",
+      "description": "Daily creator reach, views, engagement, and revenue analytics snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "dayLabel": { "type": "string", "description": "Short day label (e.g., Mon)." },
+        "dayIndex": { "type": "integer", "description": "Ordinal index 0..30." },
+        "reach": { "type": "integer", "description": "Unique accounts reached." },
+        "views": { "type": "integer", "description": "Total reel plays." },
+        "engagementRate": { "type": "number", "description": "Engagement percentage 0..100." },
+        "watchMinutes": { "type": "integer", "description": "Total watch time in minutes." },
+        "revenueUsd": { "type": "number", "description": "Daily revenue in USD." },
+        "newFollowers": { "type": "integer", "description": "Net new followers." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "dayLabel", "dayIndex", "reach", "views", "engagementRate", "watchMinutes", "revenueUsd", "newFollowers", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private owner-only user account document with PII and monetization wallet."
+    },
+    "/users/{userId}/following/{targetId}": {
+      "schema": { "$ref": "#/entities/UserInteractionRef" },
+      "description": "Creators followed by the user."
+    },
+    "/users/{userId}/likedReels/{reelId}": {
+      "schema": { "$ref": "#/entities/UserInteractionRef" },
+      "description": "Reels liked by the user."
+    },
+    "/users/{userId}/savedReels/{reelId}": {
+      "schema": { "$ref": "#/entities/UserInteractionRef" },
+      "description": "Reels bookmarked by the user."
+    },
+    "/users/{userId}/subscriptions/{creatorId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Active creator subscriptions held by the user."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Real-time interactive notification center items owned by the user."
+    },
+    "/users/{userId}/payouts/{payoutId}": {
+      "schema": { "$ref": "#/entities/PayoutRecord" },
+      "description": "Creator Fund and monetization payout history."
+    },
+    "/users/{userId}/analytics/{dayKey}": {
+      "schema": { "$ref": "#/entities/AnalyticsPoint" },
+      "description": "Daily creator analytics metrics."
+    },
+    "/creators/{creatorId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Public creator profiles without PII."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/Reel" },
+      "description": "Short vertical video reels feed."
+    },
+    "/reels/{reelId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ReelComment" },
+      "description": "Real-time comments attached to a reel."
+    }
+  }
+}
